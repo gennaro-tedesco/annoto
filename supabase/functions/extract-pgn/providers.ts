@@ -138,7 +138,10 @@ export class GoogleProvider implements PgnProvider {
               ],
             },
           ],
-          generationConfig: { response_mime_type: 'application/json' },
+          generationConfig: {
+            response_mime_type: 'application/json',
+            thinking_config: { thinking_level: 'MINIMAL' },
+          },
         }),
       },
     )
@@ -195,6 +198,7 @@ export class OpenRouterProvider implements PgnProvider {
         ],
         response_format: { type: 'json_object' },
         temperature: 0,
+        ...(this.cfg.model !== 'openai/gpt-6.2-sol' && { reasoning: { enabled: false } }),
       }),
     })
 
