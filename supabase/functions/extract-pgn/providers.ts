@@ -140,7 +140,7 @@ export class GoogleProvider implements PgnProvider {
           ],
           generationConfig: {
             response_mime_type: 'application/json',
-            thinking_config: { thinking_level: 'MINIMAL' },
+            thinking_config: { thinking_level: 'LOW' },
           },
         }),
       },
