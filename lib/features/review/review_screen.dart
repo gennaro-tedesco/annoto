@@ -201,37 +201,17 @@ class _ReviewScreenState extends State<ReviewScreen> {
     required int plyIndex,
     required bool invalid,
     required TextEditingController controller,
+    required FocusNode focusNode,
     required String hintText,
     required TextStyle hintStyle,
   }) {
     final theme = Theme.of(context);
 
-    if (!invalid) {
-      return TextField(
-        controller: controller,
-        onChanged: (_) => _runValidation(),
-        decoration: InputDecoration(
-          hintText: hintText,
-          hintStyle: hintStyle,
-          isDense: true,
-          constraints: const BoxConstraints(
-            minHeight: _inputCardsHeight,
-            maxHeight: _inputCardsHeight,
-          ),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 8,
-          ),
-        ),
-      );
-    }
-
     return LayoutBuilder(
       builder: (context, constraints) {
-        final suggestions = _suggestionsForPly(
-          plyIndex,
-          controller,
-        ).take(5).toList();
+        final suggestions = invalid
+            ? _suggestionsForPly(plyIndex, controller).take(5).toList()
+            : <String>[];
 
         return MenuAnchor(
           style: MenuStyle(
@@ -274,8 +254,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
               children: [
                 TextField(
                   controller: controller,
+                  focusNode: focusNode,
                   onChanged: (_) => _runValidation(),
-                  style: TextStyle(color: theme.colorScheme.error),
+                  style: invalid ? TextStyle(color: theme.colorScheme.error) : null,
                   decoration: InputDecoration(
                     hintText: hintText,
                     hintStyle: hintStyle,
@@ -284,44 +265,49 @@ class _ReviewScreenState extends State<ReviewScreen> {
                       minHeight: _inputCardsHeight,
                       maxHeight: _inputCardsHeight,
                     ),
-                    contentPadding: const EdgeInsets.only(
+                    contentPadding: EdgeInsets.only(
                       left: 16,
                       top: 8,
                       bottom: 8,
-                      right: 28,
+                      right: invalid ? 28 : 16,
                     ),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: theme.colorScheme.error),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: theme.colorScheme.error),
-                    ),
+                    enabledBorder: invalid
+                        ? OutlineInputBorder(
+                            borderSide: BorderSide(color: theme.colorScheme.error),
+                          )
+                        : null,
+                    focusedBorder: invalid
+                        ? OutlineInputBorder(
+                            borderSide: BorderSide(color: theme.colorScheme.error),
+                          )
+                        : null,
                   ),
                 ),
-                Positioned(
-                  right: 0,
-                  top: 0,
-                  bottom: 0,
-                  width: 28,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      if (suggestions.isEmpty) return;
-                      if (menuController.isOpen) {
-                        menuController.close();
-                      } else {
-                        menuController.open();
-                      }
-                    },
-                    child: Center(
-                      child: Icon(
-                        Icons.auto_awesome,
-                        size: 14,
-                        color: theme.colorScheme.error,
+                if (invalid)
+                  Positioned(
+                    right: 0,
+                    top: 0,
+                    bottom: 0,
+                    width: 28,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        if (suggestions.isEmpty) return;
+                        if (menuController.isOpen) {
+                          menuController.close();
+                        } else {
+                          menuController.open();
+                        }
+                      },
+                      child: Center(
+                        child: Icon(
+                          Icons.auto_awesome,
+                          size: 14,
+                          color: theme.colorScheme.error,
+                        ),
                       ),
                     ),
                   ),
-                ),
               ],
             );
           },
@@ -366,6 +352,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   plyIndex: whitePlyIndex,
                   invalid: whiteInvalid,
                   controller: move.white,
+                  focusNode: move.whiteFocus,
                   hintText: 'White',
                   hintStyle: hintStyle,
                 ),
@@ -376,6 +363,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   plyIndex: blackPlyIndex,
                   invalid: blackInvalid,
                   controller: move.black,
+                  focusNode: move.blackFocus,
                   hintText: 'Black',
                   hintStyle: hintStyle,
                 ),
