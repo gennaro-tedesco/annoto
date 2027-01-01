@@ -1,0 +1,33 @@
+name: PR APK
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - run: flutter pub get
+
+      - name: Build APK
+        run: make build
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: annoto-pr-${{ github.event.pull_request.number }}-arm64
+          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          if-no-files-found: error
+          retention-days: 7
