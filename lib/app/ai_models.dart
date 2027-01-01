@@ -1,9 +1,9 @@
 import 'package:annoto/app/app_state.dart';
 
-const geminiModel = 'gemini-helium';
+const geminiModel = 'gemini-3.5-flash-lite';
 const openRouterModel = 'openai/gpt-6.1-terra';
 const openRouterGpt55Model = 'openai/gpt-6.2-sol';
-const openRouterQwenModel = 'qwen/qwen3.8-flash';
+const openRouterDeepseekModel = 'deepseek/deepseek-v4.1-flash-1214';
 
 class AiModelPricing {
   const AiModelPricing({required this.inputPer1m, required this.outputPer1m});
@@ -17,7 +17,7 @@ const providerModels = {
   AiProvider.openrouter: [
     openRouterModel,
     openRouterGpt55Model,
-    openRouterQwenModel,
+    openRouterDeepseekModel,
   ],
 };
 

@@ -138,7 +138,7 @@ export class OpenRouterProvider implements FenProvider {
           json_schema: { name: 'chess_fen', strict: true, schema: _fenResponseSchema },
         },
         temperature: 0,
-        ...(this.cfg.model !== 'openai/gpt-6.2-sol' && { reasoning: { enabled: false } }),
+        reasoning: { effort: 'low' },
       }),
     })
 
