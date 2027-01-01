@@ -1,9 +1,9 @@
 import 'package:annoto/app/app_state.dart';
 
-const geminiModel = 'gemini-3.1-flash-lite';
-const openRouterModel = 'openai/gpt-5.4';
-const openRouterGpt55Model = 'openai/gpt-5.5';
-const openRouterQwenModel = 'qwen/qwen3.7-plus';
+const geminiModel = 'gemini-helium';
+const openRouterModel = 'openai/gpt-6.1-terra';
+const openRouterGpt55Model = 'openai/gpt-6.2-sol';
+const openRouterQwenModel = 'qwen/qwen3.8-flash';
 
 class AiModelPricing {
   const AiModelPricing({required this.inputPer1m, required this.outputPer1m});
