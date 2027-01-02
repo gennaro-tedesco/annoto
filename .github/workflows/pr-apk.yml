@@ -2,6 +2,12 @@ name: PR APK
 
 on:
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+      - 'index.html'
+      - 'style.css'
+      - 'script.js'
 
 permissions:
   contents: read
