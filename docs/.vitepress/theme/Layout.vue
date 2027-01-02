@@ -66,7 +66,7 @@ onUnmounted(() => {
         <div class="home-demo">
           <video class="home-demo-video" :autoplay="autoplay" loop muted playsinline controls>
             <source
-              src="https://github.com/gennaro-tedesco/annoto/releases/latest/download/demo.mp4"
+              src="https://github.com/gennaro-tedesco/annoto/releases/download/v0.24.0/demo.mp4"
               type="video/mp4"
             />
           </video>
