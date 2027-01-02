@@ -1,8 +1,7 @@
 import 'package:annoto/app/app_state.dart';
 
-const geminiModel = 'gemini-3.5-flash-lite';
-const openRouterModel = 'openai/gpt-6.1-terra';
-const openRouterGpt55Model = 'openai/gpt-6.2-sol';
+const geminiModels = ['gemini-3.5-flash-lite', 'gemini-helium'];
+const openRouterModels = ['openai/gpt-6.1-terra', 'openai/gpt-6.2-sol'];
 
 class AiModelPricing {
   const AiModelPricing({required this.inputPer1m, required this.outputPer1m});
@@ -12,8 +11,8 @@ class AiModelPricing {
 }
 
 const providerModels = {
-  AiProvider.gemini: [geminiModel],
-  AiProvider.openrouter: [openRouterModel, openRouterGpt55Model],
+  AiProvider.gemini: geminiModels,
+  AiProvider.openrouter: openRouterModels,
 };
 
 String selectedModelFor(AppState appState) {
